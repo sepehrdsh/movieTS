@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+
+@font-face {
+    font-family: "Roboto-Black";
+    src: url("./assets/fonts/Roboto-Black.ttf") format("truetype");
+    font-style: normal;
+}
+@font-face {
+    font-family: "Roboto-Bold";
+    src: url("./assets/fonts/Roboto-Bold.ttf") format("truetype");
+    font-style: normal;
+}
+@font-face {
+    font-family: "Roboto-Medium";
+    src: url("./assets/fonts/Roboto-Medium.ttf") format("truetype");
+    font-style: normal;
+}
+@font-face {
+    font-family: "Roboto-Regular";
+    src: url("./assets/fonts/Roboto-Regular.ttf") format("truetype");
+    font-style: normal;
+}
+@font-face {
+    font-family: "Roboto-SemiBold";
+    src: url("./assets/fonts/Roboto-SemiBold.ttf") format("truetype");
+    font-style: normal;
+}
+@font-face {
+    font-family: "Roboto-SemiCondensed";
+    src: url("./assets/fonts/Roboto_SemiCondensed-SemiBold.ttf") format("truetype");
+    font-style: normal;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("./assets/fonts/Inter_24pt-Regular.ttf") format("truetype"); 
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("./assets/fonts/Vazirmatn-Bold.ttf") format("truetype"); 
+}
+@font-face {
+    font-family: "Interbold";
+    src: url("./assets/fonts/Inter_28pt-ExtraBold.ttf") format("truetype"); 
+}
+
+@theme {
+    --font-roboto-black: "Roboto-Black" , sans-serif;
+    --font-roboto-bold: "Roboto-Bold" , sans-serif;
+    --font-roboto-medium: "Roboto-Medium" , sans-serif;
+    --font-roboto-regular: "Roboto-Regular" , sans-serif;
+    --font-roboto-semibold: "Roboto-SemiBold" , sans-serif;
+    --font-roboto-semicondensed: "Roboto-SemiCondensed" , sans-serif;
+    --font-Inter: "Inter" , sans-serif;
+    --font-Interbold: "Interbold" , sans-serif;
+    --font-Vazirmatn: "Vazirmatn" , sans-serif;
+
+}
