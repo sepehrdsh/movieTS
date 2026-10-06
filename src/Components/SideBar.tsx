@@ -155,19 +155,19 @@ function SideBar() {
               <House className="mr-3" />
               Home
             </Link>
-            <Link className="flex pt-5 px-5 font-Inter">
+            <Link to="#" className="flex pt-5 px-5 font-Inter">
               <Film className="mr-3" />
               Movies
             </Link>
-            <Link className="flex pt-5 px-5 font-Inter">
+            <Link to="#" className="flex pt-5 px-5 font-Inter">
               <Clapperboard className="mr-3" />
               Series
             </Link>
-            <Link className="flex pt-5 px-5 font-Inter">
+            <Link to="#" className="flex pt-5 px-5 font-Inter">
               <Cat className="mr-3" />
               Anime
             </Link>
-            <Link className="flex pt-5 px-5 font-Inter">
+            <Link to="#" className="flex pt-5 px-5 font-Inter">
               <NotebookTabs className="mr-3" />
               MyList
             </Link>

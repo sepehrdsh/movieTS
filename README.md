@@ -1,69 +1,75 @@
-<div align="center">
+# React + TypeScript + Vite
 
-# 🎬 CINEMORA
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-### The world of movies, just one click away
+Currently, two official plugins are available:
 
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
-[![TMDB](https://img.shields.io/badge/TMDB%20API-01B4E4?style=for-the-badge&logo=themoviedatabase&logoColor=white)](https://www.themoviedb.org/documentation/api)
-[![Responsive](https://img.shields.io/badge/Responsive-100%25-brightgreen?style=for-the-badge)]()
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-</div>
+## React Compiler
 
----
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## ✨ What is CINEMORA?
+## Expanding the ESLint configuration
 
-**CINEMORA** is a fast, sleek, and fully responsive web app built for movie lovers. Just type a few letters and tap into the massive **TMDB** database to find any movie you're thinking of in a fraction of a second. Built with **React**, with a sharp focus on smooth user experience — whether you're on desktop or scrolling from your phone.
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## 🔥 Key Features
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-- ⚛️ **Built with React** — component-driven architecture, fast and scalable
-- 🎥 **Live TMDB API integration** — access to thousands of movies with accurate, up-to-date info
-- 🔍 **Smart movie search** — find any movie the moment you start typing
-- 📱 **Fully responsive** — a seamless experience across mobile, tablet, and desktop
-- 🍔 **Custom hamburger menu** — clean, modern navigation built for small screens
-- ⚡ **Lightweight, minimal UI** — no clutter, just what you need
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-## 🛠️ Tech Stack
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-| Layer | Technology |
-|---|---|
-| Frontend | React.js |
-| Data Source | TMDB API |
-| Styling | Responsive CSS |
+```
 
-## 🚀 Getting Started
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-\`\`\`bash
-# Clone the repository
-git clone https://github.com/your-username/cinemora.git
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-# Navigate into the project folder
-cd CINEMORA
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-# Install dependencies
-npm install
-
-# Run the project
-npm start
-\`\`\`
-
-> ⚠️ You'll need an API Key from [TMDB](https://www.themoviedb.org/documentation/api) to run this project. Add your key to a `.env` file:
-> \`\`\`
-> REACT_APP_TMDB_API_KEY=your_api_key_here
-> \`\`\`
-
-## 📌 Roadmap
-
-- [ ] Movie details page
-- [ ] Watchlist / favorites
-- [ ] Dark mode
-
----
-
-<div align="center">
-
-Built with ❤️ and way too much coffee ☕
-
-</div>
+```

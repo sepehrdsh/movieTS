@@ -1,9 +1,20 @@
 import { ArrowBigRightDash } from "lucide-react";
 import { useEffect , useState  } from "react";
 import { useParams , NavLink  } from "react-router-dom";
-import axios from "axios";
+import axios from 'axios';
 
+interface Movie {
+  id: number;
+  title: string;
+  poster_path : string;
+  vote_average : number;
+  release_date : string;
+  genre_ids: number[];
+}
 
+interface MovieResponse {
+  results: Movie[];
+}
 
 const genres = {
     Action : 28,
@@ -19,7 +30,7 @@ const genres = {
 
   
 function Card() {
-  const [movies, setMovies] = useState([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
   const { genre } = useParams();
 
@@ -30,13 +41,11 @@ useEffect(() => {
         const pages = [1,2,3];
         const responses = await Promise.all(
         pages.map((page) =>
-        axios.get(
-        `https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&primary_release_date.gte=2026-01-01&primary_release_date.lte=2026-12-31&page=${page}`)
+        axios.get<MovieResponse>(`https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&primary_release_date.gte=2026-01-01&primary_release_date.lte=2026-12-31&page=${page}`)
       )
     );
 console.log(responses);
-      const allMovies = responses.flatMap(
-        (response) => response.data.results);
+      const allMovies = responses.flatMap((response) => response.data.results);
         setMovies(allMovies);
       } catch (error) {
         console.log("Error fetching data", error);
@@ -58,7 +67,7 @@ console.log(responses);
       .filter((movie) =>{
         if(!genre) return true;
         console.log(movies);
-        const genreId = genres[genre]
+        const genreId = genres[genre as keyof typeof genres]
         const movieGenre = movie.genre_ids.includes(genreId)
         return movieGenre;
         

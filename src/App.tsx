@@ -4,9 +4,18 @@ import MovieDetails from"./Components/MovieDetails";
 import MainLayout from "./Layouts/MainLayout";
 import Login from "./Components/Login";
 import { createContext, useEffect, useState } from "react";
+import type { Dispatch , SetStateAction } from "react";
 import Btop from "./Components/Btop";
 
-export const AppContext = createContext(null);
+interface AppContextType {
+  isLogin : boolean;
+  setIsLogin : Dispatch<SetStateAction<boolean>>;
+  username : string;
+  setUsername : Dispatch<SetStateAction<string>>;
+  
+}
+
+export const AppContext = createContext<AppContextType>({} as AppContextType);
 
 function App() {
 

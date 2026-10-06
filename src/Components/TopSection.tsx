@@ -1,13 +1,25 @@
 import axios from "axios";
 import { Search } from "lucide-react";
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
+import type { ChangeEvent } from "react";
+
+
+interface Movie {
+  id : number;
+  title : string;
+  poster_path : string;
+}
+
+interface SearchRes {
+  results : Movie[];
+}
 
 function TopSection() {
   const [newresult, setNewResult] = useState("");
   const [loading, setLoading] = useState(false);
-  const [searchResult, setSearchResult] = useState([]);
+  const [searchResult, setSearchResult] = useState<Movie[]>([]);
 
-  const handleChange = (e) => {
+  const handleChange = (e:ChangeEvent<HTMLInputElement>) => {
     setNewResult(e.target.value);
   };
   useEffect(() => {
@@ -15,8 +27,7 @@ function TopSection() {
       try {
         setLoading(true);
         const apiKey = import.meta.env.VITE_TMDB_API_KEY;
-        const responses = await axios.get(
-          `https://api.themoviedb.org/3/search/movie?query=${newresult}&api_key=${apiKey}`,
+        const responses = await axios.get<SearchRes>(`https://api.themoviedb.org/3/search/movie?query=${newresult}&api_key=${apiKey}`,
         );
         setSearchResult(responses.data.results);
       } catch (error) {
@@ -27,10 +38,11 @@ function TopSection() {
     };
     fetchMovies();
   }, [newresult]);
-{loading && <p>Loading...</p>}
+
 console.log("render", newresult);
   return (
     <section className="pt-10 pr-6.5 md:flex md:px-5 md:flex-col md:pt-4 md:px-15  lg:flex lg:px-5 lg:flex-col lg:pt-4 lg:px-15">
+      {loading && <p>Loading...</p>}
       <div className="flex px-5 justify-self-center border border-3 border-white/10 backdrop-blur-sm rounded-3xl py-3  bg-[#141B2D]">
         <Search />
         <input

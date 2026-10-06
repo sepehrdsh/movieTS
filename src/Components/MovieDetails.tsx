@@ -2,8 +2,25 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 
+interface Actor {
+  name:string;
+}
+
+
+
+interface MovieDetail {
+  title : string;
+  release_date : string;
+  poster_path : string;
+  credits : {
+    cast : Actor[];
+  };
+  overview : string;
+
+}
+
 function MovieDetails() {
-  const [movie, setMovie] = useState(null);
+  const [movie, setMovie] = useState<MovieDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const Param = useParams();
   // console.log(Param.id);
@@ -11,8 +28,7 @@ function MovieDetails() {
     const fetchMovieDetails = async () => {
       try {
         const apiKey = import.meta.env.VITE_TMDB_API_KEY;
-        const response = await axios.get(
-          `https://api.themoviedb.org/3/movie/${Param.id}?api_key=${apiKey}&append_to_response=credits`,
+        const response = await axios.get<MovieDetail>(`https://api.themoviedb.org/3/movie/${Param.id}?api_key=${apiKey}&append_to_response=credits`,
         );
         setMovie(response.data);
       } catch (error) {
@@ -22,7 +38,7 @@ function MovieDetails() {
       }
     };
     fetchMovieDetails();
-  });
+  } , [Param.id]);
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0e132c] text-white">Loading...</div>

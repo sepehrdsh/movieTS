@@ -1,5 +1,5 @@
 // import React from "react";
-import { useContext } from "react";
+import React, { useContext } from "react";
 import { useState } from "react";
 import { Link, useNavigate} from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -7,15 +7,14 @@ import { AppContext } from "../App";
 
 function Login() {
 
-    const { isLogin , setIsLogin , username , setUsername } = useContext(AppContext);
-    const navigate = useNavigate();
-
+  const { isLogin , setIsLogin , username , setUsername } = useContext(AppContext);
+  const navigate = useNavigate();
   const [inputUsername, setInputUsername] = useState("");
   const [inputPassword, setInputPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleLogin = (e) => {
+  const handleLogin = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
   if (!inputUsername || !inputPassword) {
